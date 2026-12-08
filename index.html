@@ -192,6 +192,67 @@ main>.sec:nth-of-type(4) .card p.risk b{color:var(--accent-2)}
 .foot p:last-child{margin-bottom:0}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 
+/* ---------- store table ---------- */
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.tbl caption{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl .col-p{width:22%}.tbl .col-w{width:16%}.tbl .col-l{width:18%}
+.tbl thead th{text-align:start;font-size:11px;font-weight:700;color:var(--muted);padding:0 10px 9px;border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.45}
+.tbl thead th .unit{font-weight:400;font-size:10px;color:var(--muted)}
+.tbl tbody tr.r{border-bottom:1px solid var(--line)}
+.tbl tbody tr.r:hover{background:rgba(20,32,28,.035)}
+.c-name{padding:13px 10px;font-size:15px;font-weight:700;text-align:start;vertical-align:middle;border-inline-start:4px solid var(--pc);line-height:1.4}
+.c-name .nc{display:flex;align-items:center;gap:8px}
+.c-name .nm{flex:1 1 auto;min-width:0;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.c-plat{padding:13px 10px;font-size:12.5px;color:var(--ink-2);font-weight:600;vertical-align:middle;line-height:1.45}
+.pdot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--pc);margin-inline-end:6px;vertical-align:baseline}
+.pnote{display:block;margin-top:2px;font-size:11.5px;font-weight:400;color:var(--muted)}
+.c-w,.c-l{padding:13px 10px;vertical-align:middle}
+.num{display:block;font-size:15px;font-weight:700;line-height:1.2}
+.num.is-unknown{font-weight:600;color:var(--muted);font-size:14px}
+.track{display:block;height:6px;background:var(--line-2);border-radius:2px;overflow:hidden;margin-top:6px}
+.fill{display:block;height:6px;border-radius:2px;background:var(--pc)}
+.track.is-unknown{background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 10px)}
+.tog{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;margin-inline-start:0;border:1.5px solid var(--line);border-radius:50%;background:transparent;cursor:pointer;vertical-align:middle;flex:0 0 auto}
+.chev{width:6px;height:6px;border-inline-end:1.5px solid var(--ink-2);border-block-end:1.5px solid var(--ink-2);transform:rotate(45deg);transition:transform .2s}
+.tog[aria-expanded="true"]{border-color:var(--accent)}
+.tog[aria-expanded="true"] .chev{transform:rotate(-135deg);border-color:var(--accent)}
+@media(hover:hover){.tog:hover{border-color:var(--ink)}}
+.drow>td{padding:0;border-bottom:1px solid var(--line)}
+.drow .s-detail{border-block-start:0;padding:2px 10px 20px}
+.empty{padding:18px 10px;color:var(--muted);font-size:14px}
+@media(max-width:600px){
+  .tbl .col-p{width:60px}
+  .tbl .col-w{width:18%}.tbl .col-l{width:20%}
+  .tbl thead th{font-size:10px;padding:0 5px 7px;line-height:1.35}
+  .tbl thead th .unit{font-size:9px}
+  .c-name{padding:11px 5px;font-size:12px;border-inline-start-width:3px;line-height:1.35}
+  .c-name .nc{gap:4px}
+  .c-plat{padding:11px 4px;font-size:9.5px;line-height:1.3}
+  .pnote{display:none}
+  .pdot{width:8px;height:8px;border-radius:2px;margin-inline-end:4px}
+  .c-w,.c-l{padding:11px 5px}
+  .num{font-size:12.5px}
+  .num.is-unknown{font-size:12px}
+  .track{height:3px;margin-top:5px}
+  .fill{height:3px}
+  .tog{width:14px;height:14px;border:0}
+  .chev{width:4px;height:4px;border-width:1.2px}
+  .drow .s-detail{padding:2px 6px 16px}
+}
+@media(max-width:360px){
+  .tbl .col-p{width:54px}
+  .tbl .col-w{width:17%}.tbl .col-l{width:19%}
+  .c-name{font-size:10.5px;padding:10px 4px}
+  .c-name .nc{gap:3px}
+  .c-plat{font-size:9px;padding:10px 3px}
+  .pdot{width:7px;height:7px;margin-inline-end:3px}
+  .c-w,.c-l{padding:10px 4px}
+  .num{font-size:12px}
+  .num.is-unknown{font-size:11.5px}
+  .tog{width:12px;height:12px}
+  .chev{width:3.5px;height:3.5px}
+}
+
 </style>
 </head>
 <body>
@@ -300,12 +361,6 @@ main>.sec:nth-of-type(4) .card p.risk b{color:var(--accent-2)}
     <button class="chip" type="button" data-filter="other" aria-pressed="false">nopCommerce</button>
   </div>
 
-  <div class="thead" aria-hidden="true">
-    <span class="h-name">المتجر</span>
-    <span class="h-plat">المنصة</span>
-    <span class="h-w">الوزن</span>
-    <span class="h-l">التحميل</span>
-  </div>
   <div id="list"></div>
 </section>
 
@@ -457,50 +512,58 @@ function sortedSites(){
   return list.sort(by);
 }
 
+function num(v){ return v.toFixed(1); }
+
 function row(s){
   const p = PLATFORMS[s.platform];
   const wPct = Math.max(4, s.weight / WEIGHT_SCALE * 100).toFixed(1);
   const loadKnown = s.load !== null;
   const lPct = loadKnown ? Math.max(4, s.load / LOAD_SCALE * 100).toFixed(1) : "0";
-  const loadText = loadKnown ? fmtSec(s.load) : "أكتر من 20 ثانية";
   const fcpText = s.fcp === null ? "مش متقاس" : fmtSec(s.fcp);
-  return `
-  <div class="site" style="--pc:${p.color}">
-    <details class="site-d">
-      <summary class="rowgrid">
-        <span class="s-name" dir="ltr">${s.site}</span>
-        <span class="s-plat"><i class="dot" style="background:${p.color}"></i><span class="txt">${noteText(s.platformNote)}</span></span>
-        <span class="metric m-w">
-          <span class="m-lbl">الوزن</span>
-          <span class="track"><span class="fill" style="width:${wPct}%;background:${p.color}"></span></span>
-          <span class="m-val">${fmtWeight(s.weight)}</span>
-        </span>
-        <span class="metric m-l">
-          <span class="m-lbl">التحميل</span>
-          <span class="track${loadKnown ? "" : " is-unknown"}"><span class="fill" style="width:${lPct}%;background:var(--load-bar)"></span></span>
-          <span class="m-val${loadKnown ? "" : " is-unknown"}">${loadText}</span>
-        </span>
-        <span class="chev" aria-hidden="true"></span>
-      </summary>
-      <div class="s-detail">
-        <dl><dt>المنصة</dt><dd>${noteText(s.platformNote)}</dd></dl>
-        <dl><dt>الاستضافة</dt><dd>${s.host}</dd></dl>
-        <dl><dt>أول رسم للصفحة</dt><dd>${fcpText}</dd></dl>
-        <dl><dt>عدد الطلبات</dt><dd>${ar(s.requests)} ملف</dd></dl>
-        <dl><dt>العربي</dt><dd>${s.arabic}</dd></dl>
-        <dl><dt>الدفع الظاهر</dt><dd>${s.pay}</dd></dl>
-        <dl><dt>الموقع</dt><dd><a href="${s.url}" rel="noopener" dir="ltr">${s.site}</a></dd></dl>
-      </div>
-    </details>
-  </div>`;
+  const id = "d-" + s.site.replace(/[^a-z0-9]/gi, "");
+  const loadCell = loadKnown
+    ? '<span class="num">' + num(s.load) + '</span><span class="track"><span class="fill" style="width:' + lPct + '%"></span></span>'
+    : '<span class="num is-unknown" dir="ltr" aria-label="أكتر من 20 ثانية">20+</span><span class="track is-unknown"></span>';
+  return '<tr class="r" style="--pc:' + p.color + '">' +
+    '<th scope="row" class="c-name"><div class="nc"><span class="nm" dir="ltr">' + s.site.replace(/\./g, '.<wbr>') + '</span>' +
+      '<button class="tog" type="button" aria-expanded="false" aria-controls="' + id + '"><span class="chev"></span><span class="sr">تفاصيل ' + s.site + '</span></button></div></th>' +
+    '<td class="c-plat"><span class="pdot"></span><span class="plabel">' + p.label + '</span>' + (noteText(s.platformNote) === p.label ? '' : '<span class="pnote">' + noteText(s.platformNote) + '</span>') + '</td>' +
+    '<td class="c-w"><span class="num">' + num(s.weight) + '</span><span class="track"><span class="fill" style="width:' + wPct + '%"></span></span></td>' +
+    '<td class="c-l">' + loadCell + '</td>' +
+  '</tr>' +
+  '<tr class="drow" id="' + id + '" hidden><td colspan="4"><div class="s-detail">' +
+    '<dl><dt>المنصة</dt><dd>' + noteText(s.platformNote) + '</dd></dl>' +
+    '<dl><dt>الاستضافة</dt><dd>' + s.host + '</dd></dl>' +
+    '<dl><dt>أول رسم للصفحة</dt><dd>' + fcpText + '</dd></dl>' +
+    '<dl><dt>عدد الطلبات</dt><dd>' + s.requests + ' ملف</dd></dl>' +
+    '<dl><dt>العربي</dt><dd>' + s.arabic + '</dd></dl>' +
+    '<dl><dt>الدفع الظاهر</dt><dd>' + s.pay + '</dd></dl>' +
+    '<dl><dt>الموقع</dt><dd><a href="' + s.url + '" rel="noopener" dir="ltr">' + s.site + '</a></dd></dl>' +
+  '</div></td></tr>';
 }
 
 function renderList(){
   const list = sortedSites();
-  document.getElementById("list").innerHTML = list.length
-    ? list.map(row).join("")
-    : '<p class="hint">مفيش متاجر في الفلتر ده.</p>';
+  const rows = list.map(row).join("");
+  document.getElementById("list").innerHTML =
+    '<table class="tbl"><caption class="sr">المتاجر اللي اتقاست: المتجر والمنصة ووزن الصفحة ووقت التحميل</caption>' +
+    '<colgroup><col class="col-n"><col class="col-p"><col class="col-w"><col class="col-l"></colgroup>' +
+    '<thead><tr><th scope="col" class="c-name">المتجر</th><th scope="col" class="c-plat"><span class="h-lbl">المنصة</span></th>' +
+    '<th scope="col" class="c-w">الوزن <span class="unit">(ميجا)</span></th>' +
+    '<th scope="col" class="c-l">التحميل <span class="unit">(ث)</span></th></tr></thead>' +
+    '<tbody>' + (rows || '<tr><td colspan="4" class="empty">مفيش متاجر في الفلتر ده.</td></tr>') + '</tbody></table>';
 }
+
+document.getElementById("list").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tog");
+  if (!btn) return;
+  const tr = btn.closest("tr");
+  const det = tr.nextElementSibling;
+  if (!det) return;
+  const open = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", String(!open));
+  det.hidden = open;
+});
 
 document.querySelectorAll("[data-sort]").forEach(btn => {
   btn.addEventListener("click", () => {
