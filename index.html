@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متاجر الأثاث المصرية: مين على إيش وسرعته كام</title>
+<style>
+  :root{
+    --ink:#251f21; --ink2:#585254; --ink4:#b9b2ad; --hair:#eae9ea;
+    --teal:#73a89a; --red:#ed313e; --sand:#f4efec; --page:#ffffff; --bg:#faf8f7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+  header.top{margin-bottom:26px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 10px;font-weight:700;letter-spacing:-.2px}
+  .sub{margin:0;color:var(--ink2);font-size:15px}
+  .stamp{display:inline-block;margin-top:12px;font-size:13px;color:var(--ink2);background:var(--sand);border-radius:999px;padding:4px 12px}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 8px}
+  .stat{background:var(--page);border:1px solid var(--hair);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;line-height:1.2;font-weight:700}
+  .stat span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+  section{background:var(--page);border:1px solid var(--hair);border-radius:16px;padding:18px 16px;margin:18px 0}
+  h2{font-size:19px;margin:0 0 4px;font-weight:700}
+  .hint{font-size:13px;color:var(--ink2);margin:0 0 14px}
+
+  /* platform split */
+  .split{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+  .split div{height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  .insight{border-right:3px solid var(--teal);background:var(--sand);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
+  .insight b{font-weight:700}
+
+  /* controls */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .chip{
+    font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--hair);
+    background:var(--page);color:var(--ink2);cursor:pointer;min-height:40px
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .controls .group-label{width:100%;font-size:12px;color:var(--ink2);margin:6px 0 -2px}
+
+  /* rows */
+  .row{border-top:1px solid var(--hair);padding:0}
+  .row:first-of-type{border-top:0}
+  details summary{
+    list-style:none;cursor:pointer;padding:14px 2px;display:block
+  }
+  details summary::-webkit-details-marker{display:none}
+  .rowhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px}
+  .name{font-weight:700;font-size:16px;direction:ltr;unicode-bidi:isolate}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--hair);color:var(--ink2)}
+  .barline{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:8px;margin:5px 0}
+  .barlabel{font-size:12px;color:var(--ink2)}
+  .track{background:#f1efee;border-radius:6px;height:16px;position:relative;overflow:hidden}
+  .fill{display:block;height:100%;border-radius:6px;min-width:2px}
+  .val{font-size:13px;font-weight:600;min-width:78px;text-align:left;direction:ltr;unicode-bidi:isolate}
+  .val.unknown{color:var(--ink2);font-weight:400;direction:rtl;min-width:112px}
+  .track.unknown{background:repeating-linear-gradient(45deg,#f1efee,#f1efee 6px,#e6e2e0 6px,#e6e2e0 12px)}
+  .more{font-size:13px;color:var(--ink2);margin-top:6px}
+  .hostline{font-size:13px;color:var(--ink2);margin:-2px 0 8px}
+  .hostline b{color:var(--ink);font-weight:600}
+  .hostcards{display:grid;gap:12px}
+  .hostcard{border:1px solid var(--hair);border-radius:12px;padding:14px}
+  .hostcard h3{margin:0 0 6px;font-size:16px;font-weight:700}
+  .hostcard p{margin:4px 0;font-size:14px;color:var(--ink2)}
+  .hostcard .who{color:var(--ink);font-weight:600}
+  .detail{padding:0 2px 16px;font-size:14px;color:var(--ink2)}
+  .detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+  .detail dt{color:var(--ink2);font-size:13px}
+  .detail dd{margin:0;color:var(--ink);font-size:14px}
+  .detail a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink4)}
+
+  .closing ul{margin:8px 0 0;padding-inline-start:20px}
+  .closing li{margin-bottom:8px}
+  footer{color:var(--ink2);font-size:13px;margin-top:26px;line-height:1.8}
+  footer a{color:var(--ink2)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>١٥ متجر أثاث مصري: مين شغّال على إيه، وصفحته بتاخد وقت قد إيه</h1>
+  <p class="sub">فتحت ١٥ متجر أثاث ومنزل مصري من برة، من غير تسجيل دخول ولا إني أبعت أي حاجة. النتيجة: المنصة نفسها مش هي اللي بتحدد السرعة، الصور هي اللي بتحدد.</p>
+  <span class="stamp">اتقاس من برة في ٨ ديسمبر ٢٠٢٦</span>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>١٥</b><span>متجر اتقاس</span></div>
+  <div class="stat"><b>٨</b><span>على شوبيفاي</span></div>
+  <div class="stat"><b>٢</b><span>على ووكومرس</span></div>
+  <div class="stat"><b>٥</b><span>بناء خاص</span></div>
+</div>
+
+<section>
+  <h2>السوق متقسم إزاي</h2>
+  <p class="hint">كل متجر اتصنّف من أدلة على الموقع نفسه: ملفات شوبيفاي، أو مسارات ووردبريس، أو كود مبني مخصوص.</p>
+  <div class="split" id="split" role="img" aria-label="توزيع المنصات: 8 شوبيفاي، 2 ووكومرس، 4 بناء مخصوص، 1 nopCommerce"></div>
+  <div class="legend" id="legend"></div>
+  <div class="insight"><b>الخلاصة السريعة:</b> مفيش منصة واحدة السوق كله ماشي عليها. اللي بيفرق فعلاً هو حجم الصور على الصفحة.</div>
+</section>
+
+<section>
+  <h2>الأرقام اللي بتفرق</h2>
+  <div class="insight"><b>أثقل صفحة ١٣.٨ ميجا</b> (kemitt)، وأخف واحدة <b>١.٧ ميجا</b> (manzzeli). الفرق ٨ أضعاف، وده مش في المنصة، ده في الصور.</div>
+  <div class="insight"><b>woodystores</b> شوبيفاي وبياخد ٢١ ثانية لحد ما الصفحة تحمّل، و<b>madeindamietta</b> مبني مخصوص وخلص في ٥ ثواني.</div>
+  <div class="insight"><b>خمس متاجر إنجليزي بالكامل</b>، واتنين عربي بس الاتجاه مقلوب. المتاجر اللي اتبنت عربي من الأول هي اللي الاتجاه عندها سليم.</div>
+</section>
+
+<section>
+  <h2>كل متجر لوحده</h2>
+  <p class="hint">الشريط الأول: وزن الصفحة الرئيسية. الشريط التاني: الوقت لحد ما الصفحة تخلص تحميل. دوس على أي متجر تشوف تفاصيله.</p>
+
+  <div class="controls" role="group" aria-label="ترتيب">
+    <span class="group-label">الترتيب</span>
+    <button class="chip" data-sort="weight" aria-pressed="true">الأخف الأول</button>
+    <button class="chip" data-sort="weightDesc" aria-pressed="false">الأثقل الأول</button>
+    <button class="chip" data-sort="speed" aria-pressed="false">الأسرع الأول</button>
+    <button class="chip" data-sort="requests" aria-pressed="false">أقل طلبات</button>
+  </div>
+  <div class="controls" role="group" aria-label="فلتر المنصة">
+    <span class="group-label">المنصة</span>
+    <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-filter="shopify" aria-pressed="false">شوبيفاي</button>
+    <button class="chip" data-filter="woo" aria-pressed="false">ووكومرس</button>
+    <button class="chip" data-filter="custom" aria-pressed="false">بناء مخصوص</button>
+    <button class="chip" data-filter="other" aria-pressed="false">nopCommerce</button>
+  </div>
+
+  <div id="list"></div>
+</section>
+
+<section>
+  <h2>الاستضافة: أربع طرق، ومين بيشيل المخاطرة</h2>
+  <p class="hint">كل متجر في الجدول فوق بيقع في واحدة من الأربعة دول. الفرق بينهم مش في الشكل، الفرق في مين مسؤول لما حاجة تقف.</p>
+  <div class="hostcards">
+    <div class="hostcard">
+      <h3>١. استضافة مشتركة</h3>
+      <p>زي damietta.shop على Namecheap. أرخص وأسهل طريق، والموقع بيبقى جوه سيرفر مشترك مع مواقع تانية.</p>
+      <p>السعر في مصر: هوستنجر من ٣٩ جنيه في الشهر على ٤٨ شهر، وبتتجدد بـ١٥٩. الخطة الأعلى ٧٩ بتتجدد بـ٢٣٩.</p>
+      <p class="who">المخاطرة عليك: التجديد والنسخة الاحتياطية شغلك، ومفيش حد بيفكرك.</p>
+    </div>
+    <div class="hostcard">
+      <h3>٢. سيرفر خاص VPS</h3>
+      <p>زي cataloug على Contabo. سيرفر لوحدك، أسرع وأقوى، بس محتاج حد يفهم فيه.</p>
+      <p>السعر في مصر: هوستنجر VPS من ٣١٩ جنيه في الشهر على ٢٤ شهر، وبيتجدد بـ٥٢٩.</p>
+      <p class="who">المخاطرة عليك بالكامل: التجديد والتحديثات والأمان، ومحتاج حد مسؤول.</p>
+    </div>
+    <div class="hostcard">
+      <h3>٣. منصة سحابية مُدارة</h3>
+      <p>زي madeindamietta على فيرسل. انت بترفع الموقع وهم شايلين السيرفر والشبكة.</p>
+      <p>السعر: فيرسل مجاني في البداية، و٢٠ دولار في الشهر للخطة المدفوعة.</p>
+      <p class="who">المخاطرة: السيرفر مش مشكلتك، بس التجديد على بطاقة، ولو البطاقة رفضت الخدمة بتقف.</p>
+    </div>
+    <div class="hostcard">
+      <h3>٤. منصة متجر جاهزة (شوبيفاي)</h3>
+      <p>٨ من ١٥ متجر في الصفحة دي عليها. السيرفر والنسخ الاحتياطي والتحديثات على شوبيفاي.</p>
+      <p>السعر: ١٩ دولار في الشهر للخطة الأساسية، و٥٤ للخطة اللي بعدها.</p>
+      <p class="who">المخاطرة: هم شايلين التشغيل، وانت مسؤول إن الاشتراك يتدفع؛ لو الدفع وقف المتجر بيقف.</p>
+    </div>
+  </div>
+  <div class="insight"><b>اللي حصل مع موقع المعرض النهاردة (واقف) هو نفس النوع ده من المخاطرة.</b> أي استضافة أو اشتراك ليه ميعاد تجديد، ولو الميعاد عدّى أو البطاقة ما اتمشّتش، الموقع بيقف. الحل مش إنك تغيّر الاستضافة كل شوية، الحل إن يكون فيه حد مسؤول عن التجديد والنسخة الاحتياطية، ومكتوب في مكان واحد: تاريخ التجديد، ومين بيدفع، وفين النسخة.</div>
+</section>
+
+<section>
+  <h2>ولو قرر يفضل على الموقع الحالي</h2>
+  <p class="hint">دي بدائل مش معناها تغيير شركة الاستضافة، دي معناها تخفيف المخاطرة والوزن على نفس الموقع.</p>
+  <div class="hostcards">
+    <div class="hostcard">
+      <h3>نسخة ثابتة على Cloudflare Pages</h3>
+      <p>بتحوّل صفحات الموقع لملفات جاهزة بتتقدم من شبكة توزيع، من غير سيرفر يقع ولا خطة تنتهي.</p>
+      <p class="who">المسؤولية: عليك انت، لأنك لازم تعيد التصدير كل ما المحتوى يتغير.</p>
+    </div>
+    <div class="hostcard">
+      <h3>استضافة ووردبريس مُدارة</h3>
+      <p>شركة متخصصة بتشيل التحديثات والنسخ الاحتياطي والمراقبة بدل ما تكون شغلك.</p>
+      <p class="who">المسؤولية: مشتركة. هم بيحدّثوا ويجدّدوا، وانت بتدفع وبتتابع إن كل حاجة شغالة.</p>
+    </div>
+    <div class="hostcard">
+      <h3>سيرفر VPS صغير مع نسخة احتياطية خارجية</h3>
+      <p>تحكم كامل وسعر أقل على المدى الطويل، والنسخة بتتحفظ بره السيرفر نفسه.</p>
+      <p class="who">المسؤولية: عليك أو على حد بتدفعله. لو السيرفر وقع، النسخة لازم تكون في إيدك مش عليه.</p>
+    </div>
+    <div class="hostcard">
+      <h3>ضغط الصور إلى WebP أو AVIF</h3>
+      <p>الصور هي أغلب وزن الصفحة في المتاجر اللي اتقاست (من ١.٧ لـ١٣.٨ ميجا)، والتحويل لصيغة أخف بيقلل الحجم بشكل كبير من غير ما الشكل يتغير.</p>
+      <p class="who">المسؤولية: شغل تقني مرة واحدة، ومش محتاج حد يتابعه بعد كده.</p>
+    </div>
+    <div class="hostcard">
+      <h3>نقل الصور والفيديو لتخزين خارجي</h3>
+      <p>الصور بتتخزن على خدمة تخزين زي Cloudflare R2 أو أمازون S3، والصفحة تفضل خفيفة والملفات بتتقدم من شبكة توزيع.</p>
+      <p class="who">المسؤولية: عليك، لأن دي حساب وفاتورة منفصلة محتاجة حد يتابعها.</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>يعني إيه للمعرض؟</h2>
+  <ul>
+    <li>الاختيار مش «شوبيفاي ولا استضافة». الاختيار هو: المتجر هيبيع أونلاين، ولا موقع وكتالوج للمعرض؟</li>
+    <li>لو بيع أونلاين بالفيزا والدفع عند الاستلام: شوبيفاي أسرع طريق لمتجر شغال، بس الاشتراك بالدولار وفيه نسبة على كل أوردر ببوابة خارجية.</li>
+    <li>لو موقع للمعرض بفروعه وكتالوج: ووكومرس على استضافة عادية أرخص وأسهل في العربي، والموقع الحالي أصلاً ووكومرس.</li>
+    <li>أي منصة تختارها، أول حاجة تظبطها هي حجم الصور. ده اللي بيفرق بين صفحة بتفتح في ٥ ثواني وصفحة بتاخد ٢٠.</li>
+    <li>وفي كل الحالات، حدد مين مسؤول عن تجديد الاستضافة والنسخة الاحتياطية. الموقع بيقف على حاجة بسيطة زي دي، مش على المنصة.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>القياس اتعمل مرة واحدة على خط إنترنت عادي، من غير تسجيل دخول ولا إضافة سلة ولا أي حاجة اتبعتت لأي متجر. الوزن هو اللي الصفحة الرئيسية نزّلته فعلاً، والطلبات عدد الملفات اللي اتطلبت. أرقام السرعة بتتغير مع الشبكة والإعلانات، خدها كمؤشر.</p>
+  <p>بوابات الدفع المفعّلة على كل متجر مش بتتقرأ من برة، لأن صفحة الدفع في شوبيفاي على دومين تاني ومحتاجة سلة. اللي مكتوب هو الأيقونات والنصوص الظاهرة على الموقع نفسه.</p>
+</footer>
+
+</div>
+
+<script>
+const PLATFORMS = {
+  shopify: { label: "شوبيفاي", color: "#251f21" },
+  woo:     { label: "ووكومرس", color: "#73a89a" },
+  custom:  { label: "بناء مخصوص", color: "#585254" },
+  other:   { label: "nopCommerce", color: "#b9b2ad" }
+};
+
+const SITES = [
+  { site: "homzmart.com", url: "https://homzmart.com/", platform: "shopify", platformNote: "شوبيفاي (هيدلس)", host: "شوبيفاي ورا Cloudflare", weight: 2.7, requests: 84, fcp: 2.8, load: null, arabic: "عربي سليم", pay: "valU وSympl وأمان وبطاقات" },
+  { site: "ikea.com/eg", url: "https://www.ikea.com/eg/ar/", platform: "custom", platformNote: "منصة آيكيا الخاصة", host: "سيرفرات آيكيا ورا Cloudflare", weight: 1.9, requests: 216, fcp: 2.2, load: null, arabic: "عربي سليم", pay: "دفع عند الاستلام وبطاقات" },
+  { site: "manzzeli.com", url: "https://manzzeli.com/", platform: "shopify", platformNote: "شوبيفاي", host: "شوبيفاي", weight: 1.7, requests: 120, fcp: 1.7, load: null, arabic: "إنجليزي بالكامل", pay: "بطاقات وApple Pay" },
+  { site: "cataloug.com", url: "https://cataloug.com/", platform: "shopify", platformNote: "شوبيفاي", host: "سيرفر VPS من Contabo", weight: 6.8, requests: 76, fcp: 2.0, load: 10.6, arabic: "عربي باتجاه مقلوب", pay: "أيقونات valU وSympl وتقسيط، والدفع الإلكتروني متوقف حاليًا" },
+  { site: "wasilaah.com", url: "https://www.wasilaah.com/", platform: "shopify", platformNote: "شوبيفاي", host: "شوبيفاي", weight: 8.2, requests: 513, fcp: 1.6, load: 16.9, arabic: "إنجليزي بالكامل", pay: "بطاقات وApple Pay" },
+  { site: "kemitt.com", url: "https://www.kemitt.com/en-eg", platform: "custom", platformNote: "واجهة Nuxt مبنية مخصوص", host: "Cloudflare وسيرفر مخفي", weight: 13.8, requests: 137, fcp: null, load: null, arabic: "إنجليزي بالكامل", pay: "مش ظاهر من برة" },
+  { site: "revvvd.com", url: "https://revvvd.com/en", platform: "other", platformNote: "nopCommerce", host: "Cloudflare وسيرفر مخفي", weight: 10.5, requests: 403, fcp: 7.4, load: 12.4, arabic: "إنجليزي بالكامل", pay: "valU وتقسيط وبطاقات" },
+  { site: "townteam.com", url: "https://townteam.com/", platform: "shopify", platformNote: "شوبيفاي (ثيم Ella)", host: "شوبيفاي", weight: 2.8, requests: 141, fcp: 2.5, load: null, arabic: "إنجليزي بالكامل", pay: "بطاقات وApple Pay" },
+  { site: "damietta.shop", url: "https://damietta.shop/", platform: "woo", platformNote: "ووكومرس", host: "استضافة مشتركة من Namecheap", weight: 1.9, requests: 136, fcp: 3.9, load: 12.4, arabic: "عربي سليم", pay: "تقسيط ظاهر في السلة" },
+  { site: "aboeleneenfurniture.com", url: "https://aboeleneenfurniture.com/", platform: "woo", platformNote: "ووكومرس", host: "Cloudflare وسيرفر PHP مخفي", weight: 4.5, requests: 198, fcp: 4.4, load: 16.4, arabic: "عربي سليم", pay: "مش ظاهر من برة" },
+  { site: "madeindamietta.com", url: "https://madeindamietta.com/ar", platform: "custom", platformNote: "Next.js مبني مخصوص", host: "فيرسل (Vercel)", weight: 2.2, requests: 59, fcp: 3.8, load: 4.9, arabic: "عربي سليم", pay: "مش ظاهر من برة" },
+  { site: "fendah.com", url: "https://fendah.com/ar", platform: "custom", platformNote: "Next.js مبني مخصوص", host: "Cloudflare وسيرفر مخفي", weight: 2.8, requests: 90, fcp: 4.3, load: 6.6, arabic: "عربي سليم", pay: "دفع عند الاستلام" },
+  { site: "nabolia.net", url: "https://nabolia.net/ar-eg", platform: "shopify", platformNote: "شوبيفاي", host: "شوبيفاي", weight: 2.5, requests: 137, fcp: 3.1, load: null, arabic: "عربي سليم", pay: "مش ظاهر من برة" },
+  { site: "damsonfurniture.com", url: "https://www.damsonfurniture.com/", platform: "shopify", platformNote: "شوبيفاي", host: "شوبيفاي", weight: 3.9, requests: 118, fcp: 1.8, load: null, arabic: "عربي سليم", pay: "تقسيط في صفحة مخصصة" },
+  { site: "woodystores.com", url: "https://www.woodystores.com/ar", platform: "shopify", platformNote: "شوبيفاي (ثيم Woody)", host: "شوبيفاي", weight: 1.9, requests: 195, fcp: 10.7, load: 21.3, arabic: "عربي باتجاه مقلوب", pay: "مش ظاهر من برة" }
+];
+
+const MAX_WEIGHT = Math.max(...SITES.map(s => s.weight));
+const MAX_LOAD = Math.max(...SITES.filter(s => s.load).map(s => s.load));
+const LOAD_WINDOW = 20;
+
+let state = { sort: "weight", filter: "all" };
+
+function ar(n){ return String(n); }
+
+function fmtWeight(w){ return w.toFixed(1) + " ميجا"; }
+function fmtSec(s){ return s.toFixed(1) + " ث"; }
+
+function renderSplit(){
+  const counts = { shopify:0, woo:0, custom:0, other:0 };
+  SITES.forEach(s => counts[s.platform]++);
+  const order = ["shopify","woo","custom","other"];
+  const split = document.getElementById("split");
+  const legend = document.getElementById("legend");
+  split.innerHTML = order.map(k => {
+    const pct = counts[k] / SITES.length * 100;
+    return `<div style="width:${pct}%;background:${PLATFORMS[k].color}" title="${PLATFORMS[k].label}: ${counts[k]}"></div>`;
+  }).join("");
+  legend.innerHTML = order.map(k =>
+    `<span><i class="dot" style="background:${PLATFORMS[k].color}"></i>${PLATFORMS[k].label} <b>${counts[k]}</b></span>`
+  ).join("");
+}
+
+function sortedSites(){
+  let list = SITES.slice();
+  if (state.filter !== "all") list = list.filter(s => s.platform === state.filter);
+  const by = {
+    weight: (a,b) => a.weight - b.weight,
+    weightDesc: (a,b) => b.weight - a.weight,
+    speed: (a,b) => (a.load ?? 999) - (b.load ?? 999),
+    requests: (a,b) => a.requests - b.requests
+  }[state.sort];
+  return list.sort(by);
+}
+
+function row(s){
+  const p = PLATFORMS[s.platform];
+  const wPct = Math.max(3, s.weight / MAX_WEIGHT * 100);
+  const loadKnown = s.load !== null;
+  const lPct = loadKnown ? Math.max(3, s.load / MAX_LOAD * 100) : 100;
+  const loadText = loadKnown ? fmtSec(s.load) : "أكتر من ٢٠ ثانية";
+  const fcpText = s.fcp === null ? "مقاسة" : fmtSec(s.fcp);
+  return `
+  <div class="row">
+    <details>
+      <summary>
+        <div class="rowhead">
+          <span class="name">${s.site}</span>
+          <span class="tag">${s.platformNote}</span>
+        </div>
+        <div class="hostline">الاستضافة: <b>${s.host}</b></div>
+        <div class="barline" title="وزن الصفحة الرئيسية: ${fmtWeight(s.weight)}">
+          <span class="barlabel">الوزن</span>
+          <span class="track"><span class="fill" style="width:${wPct}%;background:${p.color}"></span></span>
+          <span class="val">${fmtWeight(s.weight)}</span>
+        </div>
+        <div class="barline" title="${loadKnown ? 'وقت التحميل: ' + fmtSec(s.load) : 'الصفحة ما خلصتش تحميل في ٢٠ ثانية'}">
+          <span class="barlabel">التحميل</span>
+          <span class="track ${loadKnown ? '' : 'unknown'}"><span class="fill" style="width:${lPct}%;background:${loadKnown ? p.color : 'transparent'}"></span></span>
+          <span class="val ${loadKnown ? '' : 'unknown'}">${loadText}</span>
+        </div>
+        <div class="more">دوس للتفاصيل</div>
+      </summary>
+      <div class="detail">
+        <dl>
+          <dt>المنصة</dt><dd>${s.platformNote}</dd>
+          <dt>الاستضافة</dt><dd>${s.host}</dd>
+          <dt>أول رسم للصفحة</dt><dd>${fcpText}</dd>
+          <dt>عدد الطلبات</dt><dd>${ar(s.requests)} ملف</dd>
+          <dt>العربي</dt><dd>${s.arabic}</dd>
+          <dt>الدفع الظاهر</dt><dd>${s.pay}</dd>
+          <dt>الموقع</dt><dd><a href="${s.url}" rel="noopener">${s.site}</a></dd>
+        </dl>
+      </div>
+    </details>
+  </div>`;
+}
+
+function renderList(){
+  const list = sortedSites();
+  document.getElementById("list").innerHTML = list.length
+    ? list.map(row).join("")
+    : `<p class="hint">مفيش متاجر في الفلتر ده.</p>`;
+}
+
+document.querySelectorAll("[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.sort = btn.dataset.sort;
+    document.querySelectorAll("[data-sort]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    renderList();
+  });
+});
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.filter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    renderList();
+  });
+});
+
+renderSplit();
+renderList();
+</script>
+</body>
+      </html>
